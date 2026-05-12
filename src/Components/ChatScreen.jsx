@@ -19,47 +19,57 @@ const ChatScreen = () => {
     {
       role: "me",
       message: "Kya Kaam hai bol !",
-      time: "10:37 AM",
+      time: "10:35 AM",
       avtar: "",
     },
     {
       role: "me",
-      message: "kya kar rha hai",
-      time: "10:39 AM",
+      message: "Kya Kaam hai bol !",
+      time: "10:35 AM",
+      avtar: "",
+    },
+    {
+      role: "you",
+      message: "Hey 🖐️",
+      time: "10:34 AM",
       avtar: "",
     },
   ]);
 
-  let you = () => {
-    <div className="flex items-end gap-2">
-      <div className="w-8 h-8 rounded-full overflow-hidden">
-        <img src="https://ui-avatars.com/api/?name=Friend" alt="" />
-      </div>
+  let you = (val) => {
+    return (
+      <div className="flex items-end gap-2">
+        <div className="w-8 h-8 rounded-full overflow-hidden">
+          <img src="https://ui-avatars.com/api/?name=Friend" alt="" />
+        </div>
 
-      <div className="bg-gray-800 px-3 py-2 rounded-lg max-w-xs">
-        <p className="text-sm">Hey bro, kya haal hai?</p>
-        <span className="text-[10px] text-gray-400">10:30 AM</span>
+        <div className="bg-gray-800 px-3 py-2 rounded-lg max-w-xs">
+          <p className="text-sm">{val.message}</p>
+          <span className="text-[10px] text-gray-400">{val.time}</span>
+        </div>
       </div>
-    </div>;
+    );
   };
 
-  let me = () => {
-    <div className="flex items-end justify-end gap-2">
-      <div className="bg-blue-600 px-3 py-2 rounded-lg max-w-xs text-right">
-        <p className="text-sm">Sab badhiya! Tu bata?</p>
-        <span className="text-[10px] text-gray-200">10:32 AM</span>
-      </div>
+  let me = (val) => {
+    return (
+      <div className="flex items-end justify-end gap-2">
+        <div className="bg-blue-600 px-3 py-2 rounded-lg max-w-xs text-right">
+          <p className="text-sm">{val.message}</p>
+          <span className="text-[10px] text-gray-200">{val.time}</span>
+        </div>
 
-      <div className="w-8 h-8 rounded-full overflow-hidden">
-        <img src="https://ui-avatars.com/api/?name=Me" alt="" />
+        <div className="w-8 h-8 rounded-full overflow-hidden">
+          <img src="https://ui-avatars.com/api/?name=Me" alt="" />
+        </div>
       </div>
-    </div>;
+    );
   };
 
   return (
     <div className="border-l border-neutral-600 w-full h-screen flex flex-col bg-[#0f172a] text-white">
       {/* 🔝 Header */}
-      <div className="h-[60px] bg-[#0F172A] flex items-center justify-between px-4 border-b border-gray-700">
+      <div className="h-15 bg-[#0F172A] flex items-center justify-between px-4 border-b border-gray-700">
         {/* User Info */}
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full overflow-hidden">
@@ -81,13 +91,12 @@ const ChatScreen = () => {
       {/* 💬 Chat Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {chat.map((val) => {
-          console.log(val);
-          return <>{val.role === "you" ? you() : me()}</>;
+          return <>{val.role === "you" ? you(val) : me(val)}</>;
         })}
       </div>
 
       {/* ✍️ Input Section */}
-      <div className="h-[60px] bg-[#111827] flex items-center gap-3 px-4 border-t border-gray-700">
+      <div className="h-15 bg-[#111827] flex items-center gap-3 px-4 border-t border-gray-700">
         <input
           type="text"
           placeholder="Type a message..."

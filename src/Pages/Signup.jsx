@@ -40,19 +40,22 @@ const Signup = () => {
       body: JSON.stringify(newData),
     });
 
-    console.log(resp);
+    // console.log(resp);
 
     let result = await resp.json();
-    console.log(result);
+    // console.log(result);
 
     if (resp.status === 200 || resp.status === 201) {
+      // localStorage.setItem("user_id", JSON.stringify(res.user._id));
+      // localStorage.setItem("user_token", JSON.stringify(res.token));
       toast.success("Successfull Register");
+    redirect("/login");
+
     } else {
       toast.error("Invalid Data");
     }
 
-    redirect("/login");
-
+    
     setLoading(false);
 
     // console.log(newData);
